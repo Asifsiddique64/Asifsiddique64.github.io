@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Asif Mahmod Tusher Siddique · Iowa State University</title>
+<meta name="description" content="Ph.D. student in Computer Science at Iowa State University working on vision-language-action (VLA) models, failure monitoring and edge ML for autonomous driving.">
+<meta name="author" content="Md Asif Mahmod Tusher Siddique">
+<link rel="canonical" href="https://asifsiddique64.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asifsiddique64.github.io/">
+<meta property="og:title" content="Md Asif Mahmod Tusher Siddique">
+<meta property="og:description" content="Ph.D. student in Computer Science at Iowa State University working on vision-language-action (VLA) models, failure monitoring and edge ML for autonomous driving.">
+<meta property="og:image" content="https://asifsiddique64.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday academic homepage: calm, exact, text-first like the reference site
+   IDEA the first page of a research paper: title block, abstract, Figure 1, then sections
+   PICTURE a schematic driving scene: the model's planned path swings into fog that hides a car and the monitor flags that stretch in red; below, the monitor's score over time
+   COLOUR pure white ground, black ink, one grey, signal red only for what the monitor flags; night #0e0e0e
+   TYPE Archivo 800 at 112% width for headings, Archivo for text
+   LAYOUT thick top rule and nav; name across the top, bio left and figure right; sections as a label column plus content; phone stacks name, figure, bio */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e2e2e2,#2b2b2b);--red:light-dark(#e4002b,#ff4d63);--band:light-dark(#111,#1b1b1b);--bandink:light-dark(#fff,#f1f1f1);--bandmute:light-dark(#bdbdbd,#a8a8a8);--sky:light-dark(#f2f2f2,#171717);--sky2:light-dark(#fbfbfb,#121212);--ground:light-dark(#ebebeb,#1c1c1c);--road:light-dark(#d3d3d3,#2c2c2c);--lane:light-dark(#fff,#4c4c4c);--car:light-dark(#fff,#111);--glass:light-dark(#d9d9d9,#3a3a3a);--far:light-dark(#e0e0e0,#222);--fog:light-dark(#fff,#3a3a3a);--fogline:light-dark(#cdcdcd,#5a5a5a);--s1:clamp(34px,5.4vw,54px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;z-index:5;background:var(--bg);border-top:6px solid var(--ink);border-bottom:1px solid var(--line)}
+@media (min-width:900px){.top{position:sticky;top:0}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;min-height:62px}
+.brand{font-weight:800;font-stretch:112%;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;padding:8px 0}
+.nav{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;margin-right:-10px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:14px;color:var(--mute);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.nav span{flex:none;color:var(--line)}
+@media (max-width:600px){.top .wrap{flex-direction:column;align-items:flex-start}.nav{width:calc(100% + 20px);margin:0 -10px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#about">Asif Siddique</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#research">Research</a><span aria-hidden="true">|</span>
+      <a href="#updates">Updates</a><span aria-hidden="true">|</span>
+      <a href="#publications">Publications</a><span aria-hidden="true">|</span>
+      <a href="#experience">Experience</a><span aria-hidden="true">|</span>
+      <a href="#projects">Projects</a><span aria-hidden="true">|</span>
+      <a href="#education">Education</a><span aria-hidden="true">|</span>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="about">
+<style>
+.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(28px,4vw,52px)}
+.hero h1{font-size:var(--s1);font-weight:800;font-stretch:112%;max-width:17ch}
+.role{margin:14px 0 0;color:var(--mute)}
+.role b{color:var(--ink);font-weight:600}
+.title{display:flex;align-items:center;gap:clamp(18px,3vw,32px)}
+.me{flex:none;display:block;width:clamp(92px,11vw,128px);height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--sky)}
+.role.adv{margin-top:4px}
+@media (max-width:600px){.title{flex-direction:column;align-items:flex-start;gap:18px}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);margin-top:clamp(22px,3vw,38px);align-items:start}
+.bio p{margin:0 0 16px;max-width:62ch}
+.now{border-top:2px solid var(--ink);padding-top:12px;margin:24px 0 0}
+.now h3{font-size:16.5px;font-weight:700;letter-spacing:0;margin-bottom:4px}
+.now p{margin:0;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red);color:#fff}
+.fig1{margin:0}
+@media (min-width:601px){.fig1{position:sticky;top:16px}}
+@media (min-width:900px){.fig1{top:84px}}
+.fig1 svg{display:block;width:100%;height:auto}
+.scene{border:1px solid var(--line)}
+.trace{margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;margin:10px 0 0;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:16px;height:11px;margin-right:7px;vertical-align:-1px}
+.k1{height:0;border-top:2.5px solid var(--ink);vertical-align:3px}
+.k2{height:0;border-top:2.5px dashed var(--red);vertical-align:3px}
+.k3{border:1px solid var(--fogline);background:repeating-linear-gradient(45deg,var(--fogline) 0 1.5px,transparent 1.5px 5px)}
+.fig1 figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}
+.fig1 figcaption b{color:var(--ink)}
+.ring{animation:ping 3.2s ease-in-out infinite}
+.r2{animation-delay:.6s}
+.r3{animation-delay:1.2s}
+@keyframes ping{0%,100%{opacity:.55}60%{opacity:.12}}
+@media (max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}.fig1{order:-1}}
+</style>
+<section class="hero wrap">
+  <div class="title">
+    <img class="me" src="photo.jpg" alt="Portrait of Asif Siddique" width="128" height="160" onerror="this.remove()">
+    <div>
+      <h1>Md Asif Mahmod Tusher Siddique</h1>
+      <p class="role"><b>Ph.D. student in Computer Science</b>, Iowa State University, Ames, Iowa</p>
+      <!-- ADVISOR: put in the link and the name, then delete this line and the closing marker line below.
+      <p class="role adv">Advised by <a href="https://ADVISOR-PAGE">Prof. ADVISOR NAME</a></p>
+      -->
+    </div>
+  </div>
+  <div class="cols">
+    <div class="bio">
+      <p>I work on embodied AI: vision-language-action (VLA) models and vision transformers for autonomous driving. My focus is what happens to these systems when their sensors degrade, and how to keep them reliable.</p>
+      <p>My work runs from deep-learning models to deployment on edge hardware: camera and LiDAR fusion, quantization and pruning, and real testbeds including an NVIDIA Jetson AGX Orin, a ROS 2 rover and a vehicle-mounted sensing system.</p>
+      <div class="now">
+        <h3>Current work</h3>
+        <p>I’m running a comprehensive benchmark of driving VLA models and developing runtime failure monitoring for them, so a vehicle can tell when its VLA shouldn’t be trusted.</p>
+      </div>
+      <div class="btns">
+        <a class="btn main" href="mailto:asif64@iastate.edu">asif64@iastate.edu</a>
+        <a class="btn" href="cv.pdf" title="CV (PDF)">CV</a>
+        <a class="btn" href="https://github.com/asifsiddique64">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/asif-siddiquee/">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="fig1">
+      <svg class="scene" viewBox="0 0 520 360" role="img" aria-label="Schematic driving scene: the ego vehicle’s planned path swings left around a lead car into a lane where fog hides another car. The stretch of the path heading into the fog is dashed red, with a warning sign.">
+        <defs>
+          <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky)"/></linearGradient>
+          <pattern id="p-fog" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--fog)"/><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--fogline)" stroke-width="1.3"/></pattern>
+          <clipPath id="c-ground"><rect x="0" y="130" width="520" height="230"/></clipPath>
+        </defs>
+        <rect width="520" height="130" fill="url(#g-sky)"/>
+        <g style="fill:var(--far)">
+          <rect x="18" y="96" width="34" height="34"/><rect x="56" y="84" width="26" height="46"/><rect x="86" y="104" width="40" height="26"/><rect x="132" y="90" width="22" height="40"/>
+          <rect x="380" y="92" width="30" height="38"/><rect x="414" y="80" width="24" height="50"/><rect x="442" y="100" width="44" height="30"/><rect x="490" y="88" width="30" height="42"/>
+        </g>
+        <rect y="130" width="520" height="230" style="fill:var(--ground)"/>
+        <polygon points="236,130 284,130 500,360 20,360" style="fill:var(--road)"/>
+        <g fill="none" style="stroke:var(--lane)" stroke-width="3"><line x1="239" y1="131" x2="32" y2="360"/><line x1="281" y1="131" x2="488" y2="360"/></g>
+        <line x1="260" y1="134" x2="260" y2="360" style="stroke:var(--lane)" stroke-width="4" stroke-dasharray="9 13"/>
+        <g clip-path="url(#c-ground)" fill="none" style="stroke:var(--ink)" stroke-width="1.2">
+          <ellipse class="ring" cx="375" cy="330" rx="80" ry="18"/>
+          <ellipse class="ring r2" cx="375" cy="330" rx="140" ry="32"/>
+          <ellipse class="ring r3" cx="375" cy="330" rx="200" ry="46"/>
+        </g>
+        <ellipse cx="305" cy="231" rx="32" ry="4" style="fill:var(--ink)" opacity=".15"/>
+        <rect x="277" y="190" width="56" height="36" rx="7" style="fill:var(--car);stroke:var(--ink)" stroke-width="1.6"/>
+        <rect x="285" y="195" width="40" height="11" rx="3" style="fill:var(--glass)"/>
+        <rect x="282" y="225" width="9" height="5" rx="1" style="fill:var(--ink)"/><rect x="319" y="225" width="9" height="5" rx="1" style="fill:var(--ink)"/>
+        <ellipse cx="431" cy="266" rx="12" ry="2.5" style="fill:var(--ink)" opacity=".15"/>
+        <circle cx="430" cy="226" r="6" style="fill:var(--ink)"/>
+        <rect x="424" y="233" width="12" height="20" rx="5" style="fill:var(--ink)"/>
+        <g style="stroke:var(--ink)" stroke-width="3.5" stroke-linecap="round"><line x1="427" y1="251" x2="423" y2="264"/><line x1="433" y1="251" x2="438" y2="264"/></g>
+        <rect x="218" y="156" width="28" height="18" rx="4" style="fill:var(--car);stroke:var(--ink)" stroke-width="1.2"/>
+        <rect x="222" y="159" width="20" height="6" rx="2" style="fill:var(--glass)"/>
+        <ellipse cx="186" cy="150" rx="100" ry="44" fill="url(#p-fog)" opacity=".85"/>
+        <ellipse cx="186" cy="150" rx="80" ry="32" style="fill:var(--fog)" opacity=".55"/>
+        <polygon points="263,131 274,149 252,149" style="fill:var(--red)"/>
+        <rect x="262" y="137" width="2.2" height="6.5" style="fill:var(--bg)"/><circle cx="263.1" cy="146.2" r="1.3" style="fill:var(--bg)"/>
+        <g fill="none" stroke-linejoin="round">
+          <path d="M375.0,280.0 C370.1,276.7 356.9,266.5 345.6,260.4 C334.2,254.4 320.0,248.7 306.7,243.6 C293.3,238.6 277.4,234.4 265.5,230.0 C253.6,225.6 242.4,221.2 235.3,217.2" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M235.3,217.2 C228.1,213.2 225.1,209.4 222.8,205.8 C220.5,202.1 220.9,198.6 221.3,195.2 C221.6,191.9 223.6,188.6 224.8,185.6 C226.1,182.5 228.1,178.3 228.8,176.9" style="stroke:var(--red)" stroke-width="2.6" stroke-dasharray="6 4.5"/>
+        </g>
+        <g style="fill:var(--ink)"><circle cx="345.6" cy="260.4" r="3.6"/><circle cx="306.7" cy="243.6" r="3.4"/><circle cx="265.5" cy="230.0" r="3.2"/></g>
+        <g style="fill:var(--red)"><circle cx="235.3" cy="217.2" r="3.0"/><circle cx="222.8" cy="205.8" r="2.9"/><circle cx="221.3" cy="195.2" r="2.8"/><circle cx="224.8" cy="185.6" r="2.6"/><circle cx="228.8" cy="176.9" r="2.5"/></g>
+        <ellipse cx="375" cy="362" rx="64" ry="6" style="fill:var(--ink)" opacity=".18"/>
+        <rect x="322" y="296" width="106" height="70" rx="12" style="fill:var(--car);stroke:var(--ink)" stroke-width="2"/>
+        <rect x="336" y="305" width="78" height="22" rx="5" style="fill:var(--glass)"/>
+        <line x1="330" y1="347" x2="420" y2="347" style="stroke:var(--ink)" stroke-width="1.2" opacity=".5"/>
+        <rect x="328" y="333" width="18" height="7" rx="2" style="fill:var(--ink)" opacity=".7"/><rect x="404" y="333" width="18" height="7" rx="2" style="fill:var(--ink)" opacity=".7"/>
+        <rect x="365" y="286" width="20" height="11" rx="3" style="fill:var(--ink)"/><rect x="368" y="282" width="14" height="5" rx="2" style="fill:var(--ink)"/>
+      </svg>
+      <svg class="trace" viewBox="0 0 520 64" aria-hidden="true">
+        <line x1="8" y1="58" x2="512" y2="58" style="stroke:var(--line)" stroke-width="1"/>
+        <line x1="8" y1="32" x2="512" y2="32" style="stroke:var(--mute)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <polyline points="8,18 32,16 56,19 80,15 104,17 128,14 152,18 176,20 200,16 224,19 248,22 272,25 296,30 320,38 344,46 368,49 392,41 416,33 440,26 464,21 488,18 512,17" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+        <polyline points="302,32 320,38 344,46 368,49 392,41 416,33 419,32" fill="none" style="stroke:var(--red)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="368" cy="49" r="4.5" style="fill:var(--red)"/>
+      </svg>
+      <ul class="key">
+        <li><i class="k1"></i>Planned path</li>
+        <li><i class="k2"></i>Flagged by the monitor</li>
+        <li><i class="k3"></i>Degraded sensing (fog)</li>
+      </ul>
+      <figcaption><b>Fig. 1.</b> Runtime failure monitoring, in schematic form. The driving model plans a lane change into fog that hides a car, and a monitor running alongside it flags that stretch of the plan in red. The strip tracks the monitor’s score over time against an alarm threshold (dashed).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.sec{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding-block:clamp(28px,4vw,48px);border-top:2px solid var(--ink)}
+.sec>h2{font-size:22px;font-weight:800;font-stretch:112%}
+.sec h3{font-size:16.5px;font-weight:700;letter-spacing:0;line-height:1.35}
+.rows{list-style:none;margin:0;padding:0}
+.rows>li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:20px;padding-block:14px;border-top:1px solid var(--line)}
+.rows>li:first-child{border-top:0;padding-top:2px}
+.rows p{margin:0}
+.when{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.org{margin:2px 0 6px!important;color:var(--mute)}
+.pts{margin:6px 0 0;padding-left:18px}
+.pts li{margin:4px 0}
+@media (max-width:900px){.sec{grid-template-columns:minmax(0,140px) minmax(0,1fr)}}
+@media (max-width:600px){.sec,.rows>li{grid-template-columns:minmax(0,1fr)}.rows>li{gap:2px}}
+</style>
+<div class="wrap">
+
+<style>
+.focus{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+.focus li{border-top:1px solid var(--line);padding-top:12px}
+.focus p{margin:6px 0 0;color:var(--mute)}
+@media (max-width:600px){.focus{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="research">
+  <h2>Research focus</h2>
+  <ul class="focus">
+    <li><h3>Vision-language-action models</h3><p>Benchmarking driving VLA models and vision transformers, and improving how they reason about complex, degraded scenes.</p></li>
+    <li><h3>Failure monitoring</h3><p>Knowing when a model’s output shouldn’t be trusted: reliability monitoring for object detection, and now runtime failure monitoring for driving VLAs.</p></li>
+    <li><h3>Multi-modal sensor fusion</h3><p>Camera and LiDAR fusion for 3D object detection, benchmarking BEVFusion, DETR3D and FUTR3D on nuScenes and KITTI.</p></li>
+    <li><h3>Edge ML</h3><p>Quantization, pruning and hardware–software co-design to run perception on embedded GPUs and robots.</p></li>
+  </ul>
+</section>
+
+<section class="sec" id="updates">
+  <h2>Recent updates</h2>
+  <ul class="rows">
+    <li><span class="when">Under review</span><p>Paper on physically-aware reliability monitoring for object detection in autonomous mobile systems submitted to SenSys ’27.</p></li>
+    <li><span class="when">2026</span><p>Paper on extended-reality interaction for human–machine teaming published in Transportation Research Procedia 96.</p></li>
+    <li><span class="when">2025</span><p>Book chapter on the energy and emissions of deep-learning optimizers published by CRC Press.</p></li>
+    <li><span class="when">Sep 2023</span><p>Started the Ph.D. in Computer Science at Iowa State University, after joining as a graduate research assistant in August.</p></li>
+    <li><span class="when">Aug 2023</span><p>Completed the Erasmus Mundus joint master’s across Luleå University of Technology, Leeds Beckett University and the University of Lorraine.</p></li>
+    <li><span class="when">2023</span><p>Paper on tomato leaf disease recognition with tuned deep CNNs published in Annals of Emerging Technologies in Computing.</p></li>
+    <li><span class="when">Sep 2019</span><p>B.Sc. in Computer Science &amp; Engineering from the University of Asia Pacific, first in merit with a CGPA of 3.95/4.00.</p></li>
+  </ul>
+</section>
+
+<style>
+.pt{font-weight:600}
+.pa{color:var(--mute)}
+.pa b{color:var(--ink);font-weight:600}
+.pv{font-style:italic;color:var(--mute)}
+.tag{font-style:normal;font-weight:600;color:var(--red)}
+</style>
+<section class="sec" id="publications">
+  <h2>Publications</h2>
+  <ol class="rows">
+    <li><span class="when tag">Under review</span><div><p class="pt">Physically-Aware Reliability Monitoring for Object Detection in Autonomous Mobile Systems</p><p class="pa">Z. Liu, <b>M. A. M. T. Siddique</b>, C. Miao</p><p class="pv">Submitted to SenSys ’27</p></div></li>
+    <li><span class="when">2026</span><div><p class="pt">Extended Reality Interaction Modalities for Cognitive Human–Machine Teaming in Smart Mobility and Logistics</p><p class="pa"><b>M. A. M. T. Siddique</b>, et al.</p><p class="pv">Transportation Research Procedia 96</p></div></li>
+    <li><span class="when">2025</span><div><p class="pt">Deep Learning Optimizers: A Sustainability Perspective on Energy and Emissions</p><p class="pa"><b>M. A. M. T. Siddique</b>, et al.</p><p class="pv">Book chapter in Applied Machine Learning on Sensing Technologies, CRC Press</p></div></li>
+    <li><span class="when">2023</span><div><p class="pt">An efficient technique for recognizing tomato leaf disease based on the most effective deep CNN hyperparameters</p><p class="pa">M. R. Islam, <b>M. A. M. T. Siddique</b>, et al.</p><p class="pv">Annals of Emerging Technologies in Computing (AETiC)</p></div></li>
+  </ol>
+</section>
+
+<section class="sec" id="experience">
+  <h2>Experience</h2>
+  <ul class="rows">
+    <li><span class="when">Aug 2023 – now</span><div>
+      <h3>Graduate Research Assistant, Autonomous Perception &amp; Edge ML</h3>
+      <p class="org">Iowa State University, Ames, IA</p>
+      <ul class="pts">
+        <li>Research VLA models and vision transformers to improve the reliability and reasoning of autonomous vehicles in complex, degraded environments.</li>
+        <li>Built a reliability atlas of historical detection behavior under diverse sensing conditions, combining spatial-geometric attributes with environmental-context embeddings.</li>
+        <li>Evaluated multi-modal fusion architectures (BEVFusion, DETR3D, FUTR3D) on nuScenes and KITTI.</li>
+        <li>Deployed optimized perception pipelines on an NVIDIA Jetson AGX Orin, a ROS 2 rover with 2D LiDAR and RGB cameras, and a vehicle-mounted sensing system.</li>
+        <li>Work with quantization, pruning and 3D vision.</li>
+      </ul>
+    </div></li>
+    <li><span class="when">Aug 2023 – Dec 2024</span><div>
+      <h3>Graduate Teaching Assistant, Advanced Programming Languages</h3>
+      <p class="org">Iowa State University, Ames, IA</p>
+      <ul class="pts">
+        <li>Taught programming paradigms, memory management and debugging in advanced C++ and Python.</li>
+        <li>Helped bring down the dropout rate of the department’s historically hardest course.</li>
+      </ul>
+    </div></li>
+    <li><span class="when">Jan – Jun 2021</span><div>
+      <h3>Research Assistant, Deep Learning</h3>
+      <p class="org">Institute for Energy, Environment, Research &amp; Development (IEERD), Dhaka</p>
+      <ul class="pts">
+        <li>Designed and trained optimized deep-learning vision models for agricultural disease prediction.</li>
+      </ul>
+    </div></li>
+  </ul>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+.proj article{border-top:1px solid var(--line);padding-top:12px}
+.tools{margin:10px 0 0;font-size:14px;color:var(--mute)}
+@media (max-width:600px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="projects">
+  <h2>Robotics projects</h2>
+  <div class="proj">
+    <article>
+      <h3>Unitree H1_2 humanoid: from simulation to hardware</h3>
+      <ul class="pts">
+        <li>Built a MuJoCo simulation pipeline for the Unitree H1_2 with physics-based constraints.</li>
+        <li>Trained bipedal locomotion with PPO and SAC, validated it with multi-camera motion capture, and deployed the policies on the physical robot to handle real sensor noise.</li>
+      </ul>
+      <p class="tools">MuJoCo, PPO, SAC, motion capture</p>
+    </article>
+    <article>
+      <h3>Humanoid–drone co-manipulation</h3>
+      <ul class="pts">
+        <li>Designed inverse-kinematics and PID control loops that keep a humanoid’s posture stable during cooperative force-sharing with a drone.</li>
+        <li>Integrated kinodynamic RRT* and A* planning for collision-free trajectories in a 6-D state space.</li>
+      </ul>
+      <p class="tools">Gazebo, Hector V1 and V2, PX4, inverse kinematics, RRT*, A*</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="education">
+  <h2>Education</h2>
+  <ul class="rows">
+    <li><span class="when">Sep 2023 – now</span><div><h3>Ph.D. in Computer Science</h3><p class="org">Iowa State University, Ames, IA</p></div></li>
+    <li><span class="when">Sep 2021 – Aug 2023</span><div><h3>Erasmus Mundus Joint Master’s in Green Networking &amp; Cloud Computing</h3><p class="org">Luleå University of Technology, Leeds Beckett University and University of Lorraine</p><p>Dissertation: Harnessing Voltage-Dependent Synaptic Plasticity for Unsupervised Learning in Intel’s Neuromorphic Systems.</p></div></li>
+    <li><span class="when">Sep 2015 – Sep 2019</span><div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p class="org">University of Asia Pacific, Dhaka</p><p>CGPA 3.95/4.00, first in merit.</p></div></li>
+  </ul>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px;margin:0}
+.skills div{border-top:1px solid var(--line);padding-top:12px}
+.skills dt{font-weight:700}
+.skills dd{margin:4px 0 0;color:var(--mute)}
+@media (max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>Languages</dt><dd>Python, C++, C, SQL</dd></div>
+    <div><dt>Machine learning and vision</dt><dd>PyTorch, vision transformers, VLMs and VLAs, 3D object detection, camera–LiDAR fusion, inverse kinematics, reinforcement learning (PPO, SAC)</dd></div>
+    <div><dt>Edge ML</dt><dd>Quantization, model pruning, hardware–software co-design, deployment on NVIDIA Jetson AGX Orin</dd></div>
+    <div><dt>Robotics and tools</dt><dd>ROS 2, CARLA, MuJoCo, Gazebo, Git, OpenCV, Pandas, Matplotlib</dd></div>
+  </dl>
+</section>
+
+</div>
+
+<style>
+.cta{background:var(--band);color:var(--bandink);margin-top:clamp(12px,2vw,24px)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;padding-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,76px)}
+.cta h2{font-size:var(--s1);font-weight:800;font-stretch:112%;max-width:15ch}
+.cta p{margin:16px 0 0;max-width:52ch;color:var(--bandmute)}
+.links{list-style:none;margin:0;padding:0}
+.links li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:baseline;padding-block:12px;border-top:1px solid color-mix(in srgb,var(--bandink) 22%,var(--band))}
+.links span{font-size:14px;color:var(--bandmute)}
+.links a,.links b{font-weight:600;overflow-wrap:anywhere}
+.cta a:hover{color:var(--red)}
+@media (max-width:600px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Looking for a summer 2027 research internship</h2>
+      <p>I’d like to work on driving VLAs, robust perception, embodied AI or edge ML with a lab or research team. Email is the fastest way to reach me.</p>
+    </div>
+    <ul class="links">
+      <li><span>Email</span><a href="mailto:asif64@iastate.edu">asif64@iastate.edu</a></li>
+      <li><span>GitHub</span><a href="https://github.com/asifsiddique64">github.com/asifsiddique64</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/asif-siddiquee/">linkedin.com/in/asif-siddiquee</a></li>
+      <li><span>CV</span><a href="cv.pdf">Download (PDF)</a></li>
+      <li><span>Location</span><b>Ames, Iowa</b></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<style>
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;padding-bottom:24px;font-size:14px;color:var(--mute)}
+.foot p{margin:0}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Md Asif Mahmod Tusher Siddique</p>
+    <p><a href="#about">Back to top</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
