@@ -4,7 +4,7 @@ Personal academic homepage of Md Asif Mahmod Tusher Siddique, served by GitHub P
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole page: text, styles and the Fig. 1 drawing |
+| `index.html` | The whole page: text and styles |
 | `cv.pdf` | CV linked from the page |
 | `favicon.svg` | Browser-tab icon |
 | `og.png` | Preview image shown when the link is shared |
