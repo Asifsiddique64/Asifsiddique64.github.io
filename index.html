@@ -19,9 +19,17 @@
 <style>
 :root{color-scheme:light;--bg:#faf9f6;--ink:#1c1c1c;--mute:#666;--line:#dcdad5;--red:#8f1d1d;--in:1.6em}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Georgia,"Times New Roman",serif}
-.page{max-width:920px;margin:0 auto;padding:56px 24px 40px}
+.page{max-width:920px;margin:0 auto;padding:44px 24px 40px}
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:920px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 20px}
+.brand{color:var(--ink);font-weight:700;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;align-items:center;margin-right:-8px}
+.nav a{color:var(--mute);font-size:16px;padding:6px 8px}
+.nav a:hover{color:var(--red);text-decoration:none}
+.nav span{color:var(--line)}
+@media (min-width:900px){.top{position:sticky;top:0;z-index:5}html{scroll-padding-top:72px}}
 a{color:var(--red);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -54,17 +62,31 @@ section>:nth-child(2){margin-top:22px}
 .bul>li+li{margin-top:10px}
 footer{max-width:920px;margin:0 auto;padding:20px 24px 32px;font-size:15px;color:var(--mute)}
 footer p{border-top:1px solid var(--line);padding-top:16px}
-@media (max-width:600px){body{font-size:17px}.page{padding:36px 18px 28px}footer{padding:16px 18px 28px}h1{font-size:28px}h2{font-size:25px;margin-top:44px}}
+@media (max-width:600px){body{font-size:17px}.top .in{padding:10px 18px;flex-direction:column;align-items:flex-start}.nav{margin:0;gap:0 16px}.nav span{display:none}.nav a{font-size:15px;padding:4px 0}.page{padding:28px 18px 28px}footer{padding:16px 18px 28px}h1{font-size:28px}h2{font-size:25px;margin-top:44px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#about">Asif Siddique</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#research">Research</a><span aria-hidden="true">|</span>
+      <a href="#updates">Updates</a><span aria-hidden="true">|</span>
+      <a href="#publications">Publications</a><span aria-hidden="true">|</span>
+      <a href="#experience">Experience</a><span aria-hidden="true">|</span>
+      <a href="#projects">Projects</a><span aria-hidden="true">|</span>
+      <a href="#education">Education</a><span aria-hidden="true">|</span>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main class="page" id="about">
 
 <h1>Md Asif Mahmod Tusher Siddique</h1>
 <div class="intro">
   <p>Ph.D. student in Computer Science, Iowa State University, Ames, Iowa</p>
-  <p>Advised by <a href="https://clmiao.github.io/">Dr. Chenglin Miao</a></p>
+  <p>Advised by <a href="https://clmiao.github.io/">Dr. Chenglin Miao</a> in the Embodied Intelligence Lab</p>
   <p class="bio">I work on the robustness, security and reliability of autonomous vehicles, so that the models driving them can be trusted in difficult conditions and under attack. Right now I focus on vision-language-action (VLA) models for driving, after earlier work with end-to-end driving models. My work runs from deep-learning models to deployment on edge hardware: camera and LiDAR fusion, quantization and pruning, and real testbeds including an NVIDIA Jetson AGX Orin, a ROS 2 rover and a vehicle-mounted sensing system.</p>
   <p class="links"><a href="mailto:asif64@iastate.edu">asif64@iastate.edu</a><i>·</i><a href="cv.pdf">CV</a><i>·</i><a href="https://github.com/asifsiddique64">GitHub</a><i>·</i><a href="https://www.linkedin.com/in/asif-siddiquee/">LinkedIn</a></p>
 </div>
