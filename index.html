@@ -16,120 +16,201 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Jersey+10&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#faf9f6;--ink:#1c1c1c;--mute:#666;--line:#dcdad5;--red:#8f1d1d;--in:1.6em}
+:root{color-scheme:light;--px:4px;--bg:#f3efe4;--panel:#fffdf8;--ink:#1a1c2c;--navy:#29366f;--mute:#566c86;--blue:#3b5dc9;--yellow:#ffcd75;--shade:#ddd4be;--tag:#efe8d6;--dash:#e3dccb;
+  --pixel:"Jersey 10",ui-monospace,monospace;--text:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --edge:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);
+  --edge2:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Georgia,"Times New Roman",serif}
-.page{max-width:920px;margin:0 auto;padding:44px 24px 40px}
-.top{background:var(--bg);border-bottom:1px solid var(--line)}
-.top .in{max-width:920px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 20px}
-.brand{color:var(--ink);font-weight:700;white-space:nowrap}
-.nav{display:flex;flex-wrap:wrap;align-items:center;margin-right:-8px}
-.nav a{color:var(--mute);font-size:16px;padding:6px 8px}
-.nav a:hover{color:var(--red);text-decoration:none}
-.nav span{color:var(--line)}
-@media (min-width:900px){.top{position:sticky;top:0;z-index:5}html{scroll-padding-top:72px}}
-a{color:var(--red);text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--text)}
 p{margin:0}
-h1,h2{margin:0;font-weight:700;line-height:1.2;padding-bottom:14px;border-bottom:1px solid var(--line)}
-h1{font-size:34px}
-h2{font-size:30px;margin-top:56px}
-section>:nth-child(2){margin-top:22px}
-.intro{margin-top:22px}
-.intro p+p{margin-top:12px}
-.intro .bio{margin-top:20px}
-.links{margin-top:20px}
-.links i{font-style:normal;color:var(--mute);padding:0 .35em}
-.list{list-style:none;margin:0;padding:0}
-.list>li+li{margin-top:16px}
-.when{color:var(--mute);margin-right:.45em;white-space:nowrap}
-.when::before{content:"["}
-.when::after{content:"]"}
-.head{padding-left:var(--in);text-indent:calc(-1 * var(--in))}
-.sub{margin-left:var(--in)}
-.org{color:var(--mute);font-style:italic}
-.pa{color:var(--mute)}
-.pa b{color:var(--ink)}
-.pv{color:var(--mute);font-style:italic}
-.pts{margin:4px 0 0 var(--in);padding-left:1.1em;list-style:disc}
-.pts li{margin:2px 0}
-.tools{color:var(--mute);margin-top:4px}
-.bul>li{padding-left:1em;text-indent:-1em}
-.bul>li::before{content:"•";display:inline-block;width:1em;text-indent:0}
-.bul>li+li{margin-top:10px}
-footer{max-width:920px;margin:0 auto;padding:20px 24px 32px;font-size:15px;color:var(--mute)}
-footer p{border-top:1px solid var(--line);padding-top:16px}
-@media (max-width:600px){body{font-size:17px}.top .in{padding:10px 18px;flex-direction:column;align-items:flex-start}.nav{margin:0;gap:0 16px}.nav span{display:none}.nav a{font-size:15px;padding:4px 0}.page{padding:28px 18px 28px}footer{padding:16px 18px 28px}h1{font-size:28px}h2{font-size:25px;margin-top:44px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{background:var(--yellow);color:var(--ink);text-decoration-color:var(--ink)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* menu bar: a game menu, with a pixel cursor on the item you point at */
+.top{position:relative;z-index:5;background:var(--bg);box-shadow:0 4px 0 0 var(--ink)}
+@media (min-width:900px){.top{position:sticky;top:0}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font:400 30px/1 var(--pixel);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{background:none;color:var(--blue)}
+.brand svg{width:32px;height:32px}
+.nav{display:flex;flex-wrap:wrap;margin-right:-6px}
+.nav a{position:relative;display:inline-block;padding:8px 4px 6px 16px;font:400 22px/1 var(--pixel);color:var(--ink);text-decoration:none}
+.nav a::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:10px;margin-top:-5px;background:var(--blue);clip-path:polygon(0 0,2px 0,2px 2px,4px 2px,4px 4px,6px 4px,6px 6px,4px 6px,4px 8px,2px 8px,2px 10px,0 10px);visibility:hidden}
+.nav a:hover{background:none;color:var(--blue)}
+.nav a:hover::before,.nav a:focus-visible::before{visibility:visible}
+
+/* title scene */
+.scene{position:relative;height:calc(var(--px)*44);margin:36px 4px 0;overflow:hidden;box-shadow:var(--edge);
+  background:linear-gradient(#8fcaf0 0 calc(var(--px)*7),#a9d8f5 0 calc(var(--px)*16),#c4e6f9 0)}
+.scene svg{position:absolute;display:block;height:auto}
+.c1{left:7%;top:calc(var(--px)*3);width:calc(var(--px)*20)}
+.c2{left:44%;top:calc(var(--px)*8);width:calc(var(--px)*12)}
+.c3{left:79%;top:calc(var(--px)*4);width:calc(var(--px)*20)}
+.city{position:absolute;left:0;right:0;bottom:calc(var(--px)*15);height:calc(var(--px)*16);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 16%22 width=%2264%22 height=%2216%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%237f9fc6%22 d=%22M32 1h4v1h-4zM32 2h4v1h-4zM8 3h5v1h-5zM32 3h1v1h-1zM34 3h2v1h-2zM8 4h5v1h-5zM32 4h4v1h-4zM46 4h6v1h-6zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM25 5h6v1h-6zM32 5h4v1h-4zM46 5h6v1h-6zM8 6h5v1h-5zM25 6h6v1h-6zM32 6h4v1h-4zM46 6h1v1h-1zM48 6h1v1h-1zM50 6h2v1h-2zM60 6h4v1h-4zM0 7h7v1h-7zM8 7h3v1h-3zM12 7h1v1h-1zM25 7h1v1h-1zM27 7h4v1h-4zM32 7h1v1h-1zM34 7h2v1h-2zM46 7h6v1h-6zM60 7h4v1h-4zM0 8h7v1h-7zM8 8h5v1h-5zM26 8h5v1h-5zM32 8h4v1h-4zM37 8h8v1h-8zM46 8h1v1h-1zM48 8h1v1h-1zM50 8h2v1h-2zM60 8h1v1h-1zM62 8h2v1h-2zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM10 9h3v1h-3zM14 9h6v1h-6zM27 9h1v1h-1zM29 9h2v1h-2zM32 9h1v1h-1zM34 9h2v1h-2zM37 9h8v1h-8zM46 9h6v1h-6zM60 9h4v1h-4zM0 10h7v1h-7zM8 10h5v1h-5zM14 10h6v1h-6zM27 10h4v1h-4zM32 10h4v1h-4zM37 10h1v1h-1zM39 10h3v1h-3zM43 10h2v1h-2zM46 10h3v1h-3zM50 10h2v1h-2zM53 10h6v1h-6zM60 10h4v1h-4zM0 11h3v1h-3zM4 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h3v1h-3zM18 11h1v1h-1zM20 11h1v1h-1zM27 11h1v1h-1zM29 11h2v1h-2zM32 11h1v1h-1zM34 11h2v1h-2zM37 11h8v1h-8zM46 11h6v1h-6zM53 11h6v1h-6zM60 11h4v1h-4zM0 12h7v1h-7zM8 12h5v1h-5zM14 12h8v1h-8zM25 12h6v1h-6zM32 12h4v1h-4zM37 12h1v1h-1zM39 12h1v1h-1zM41 12h4v1h-4zM46 12h1v1h-1zM48 12h4v1h-4zM53 12h1v1h-1zM55 12h4v1h-4zM60 12h1v1h-1zM62 12h2v1h-2zM0 13h1v1h-1zM2 13h3v1h-3zM6 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h3v1h-3zM20 13h2v1h-2zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h2v1h-2zM32 13h1v1h-1zM34 13h2v1h-2zM37 13h8v1h-8zM46 13h6v1h-6zM53 13h6v1h-6zM60 13h4v1h-4zM0 14h7v1h-7zM8 14h5v1h-5zM14 14h8v1h-8zM25 14h6v1h-6zM32 14h4v1h-4zM37 14h1v1h-1zM39 14h1v1h-1zM41 14h1v1h-1zM43 14h2v1h-2zM46 14h1v1h-1zM48 14h1v1h-1zM50 14h2v1h-2zM53 14h1v1h-1zM55 14h1v1h-1zM57 14h2v1h-2zM60 14h1v1h-1zM62 14h2v1h-2zM0 15h7v1h-7zM8 15h5v1h-5zM14 15h8v1h-8zM25 15h6v1h-6zM32 15h4v1h-4zM37 15h8v1h-8zM46 15h6v1h-6zM53 15h6v1h-6zM60 15h4v1h-4z%22/%3E%3Cpath fill=%22%23a9c5e4%22 d=%22M33 3h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM47 6h1v1h-1zM49 6h1v1h-1zM11 7h1v1h-1zM26 7h1v1h-1zM33 7h1v1h-1zM47 8h1v1h-1zM49 8h1v1h-1zM61 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM28 9h1v1h-1zM33 9h1v1h-1zM38 10h1v1h-1zM42 10h1v1h-1zM49 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM33 11h1v1h-1zM38 12h1v1h-1zM40 12h1v1h-1zM47 12h1v1h-1zM54 12h1v1h-1zM61 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM33 13h1v1h-1zM38 14h1v1h-1zM40 14h1v1h-1zM42 14h1v1h-1zM47 14h1v1h-1zM49 14h1v1h-1zM54 14h1v1h-1zM56 14h1v1h-1zM61 14h1v1h-1z%22/%3E%3Cpath fill=%22%2338b764%22 d=%22M22 7h3v1h-3zM21 8h5v1h-5zM20 9h7v1h-7zM20 10h4v1h-4zM21 11h3v1h-3zM22 12h2v1h-2z%22/%3E%3Cpath fill=%22%23257179%22 d=%22M24 10h3v1h-3zM24 11h2v1h-2zM24 12h1v1h-1z%22/%3E%3Cpath fill=%22%236e4a33%22 d=%22M22 13h2v1h-2zM22 14h2v1h-2zM22 15h2v1h-2z%22/%3E%3C/svg%3E") repeat-x left bottom/calc(var(--px)*64) 100%}
+.ground{position:absolute;left:0;right:0;bottom:0;height:calc(var(--px)*16);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 width=%2216%22 height=%2216%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2338b764%22 d=%22M2 0h1v1h-1zM8 0h1v1h-1zM12 0h1v1h-1zM0 1h2v1h-2zM3 1h5v1h-5zM9 1h4v1h-4zM14 1h2v1h-2zM0 2h16v1h-16z%22/%3E%3Cpath fill=%22%23a7f070%22 d=%22M2 1h1v1h-1zM8 1h1v1h-1zM13 1h1v1h-1z%22/%3E%3Cpath fill=%22%23c2d3df%22 d=%22M0 3h16v1h-16z%22/%3E%3Cpath fill=%22%2394b0c2%22 d=%22M0 4h16v1h-16z%22/%3E%3Cpath fill=%22%23333c57%22 d=%22M0 5h16v1h-16zM0 6h16v1h-16zM0 7h16v1h-16zM0 8h16v1h-16zM8 9h8v1h-8zM0 10h16v1h-16zM0 11h16v1h-16zM0 12h16v1h-16zM0 13h16v1h-16zM0 14h16v1h-16z%22/%3E%3Cpath fill=%22%23ffcd75%22 d=%22M0 9h8v1h-8z%22/%3E%3Cpath fill=%22%23566c86%22 d=%22M0 15h16v1h-16z%22/%3E%3C/svg%3E") repeat-x left top/calc(var(--px)*16) 100%}
+.car{left:62%;bottom:var(--px);width:calc(var(--px)*34);animation:drive 2.8s steps(56) .3s both}
+@keyframes drive{from{left:-20%}to{left:62%}}
+.led{animation:blink 1.4s steps(1) 3.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* name block */
+h1{margin:34px 0 0;font:400 60px/1 var(--pixel);letter-spacing:.01em}
+.role{margin-top:12px;color:var(--mute)}
+.role+.role{margin-top:2px}
+.bio{margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:16px 20px;margin:26px 4px 0}
+.btn{display:inline-block;padding:9px 14px 7px;font:400 24px/1 var(--pixel);color:var(--ink);text-decoration:none;background:var(--panel);box-shadow:var(--edge),inset -4px -4px 0 0 var(--shade)}
+.btn:hover{background:var(--yellow);box-shadow:var(--edge),inset -4px -4px 0 0 #e8a85a}
+.btn:active{box-shadow:var(--edge),inset 4px 4px 0 0 var(--shade)}
+.btn.main{background:var(--blue);color:#fff;box-shadow:var(--edge),inset -4px -4px 0 0 #2a449c}
+.btn.main:hover{background:var(--yellow);color:var(--ink);box-shadow:var(--edge),inset -4px -4px 0 0 #e8a85a}
+
+/* sections are game windows, the title sits in the frame */
+.win{position:relative;margin:64px 8px 0 4px;padding:34px 28px 26px;background:var(--panel);scroll-margin-top:28px;
+  box-shadow:var(--edge),4px 8px 0 0 var(--shade),8px 4px 0 0 var(--shade)}
+@media (min-width:900px){.win{scroll-margin-top:96px}}
+.win>h2{position:absolute;top:-19px;left:18px;margin:0;padding:3px 10px 1px;background:var(--panel);font:400 32px/1 var(--pixel);letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.items li{display:flex;align-items:center;gap:16px;font:400 26px/1.1 var(--pixel)}
+.slot{flex:none;display:grid;place-items:center;width:52px;height:52px;margin:2px;background:var(--tag);box-shadow:var(--edge2),inset 2px 2px 0 0 var(--shade)}
+.slot svg{width:32px;height:32px}
+.log{list-style:none;margin:0;padding:0;--dw:7.6rem}
+.log.wide{--dw:11.2rem}
+.log>li{display:grid;grid-template-columns:var(--dw) minmax(0,1fr);gap:6px 18px;padding:14px 0;border-top:2px dashed var(--dash)}
+.log.nodate>li{display:block}
+.log>li:first-child{border-top:0;padding-top:2px}
+.log>li:last-child{padding-bottom:0}
+.tag{justify-self:start;align-self:start;margin:3px 2px 0;padding:4px 7px 2px;font:400 20px/1 var(--pixel);white-space:nowrap;background:var(--tag);box-shadow:var(--edge2)}
+.tag.hot{background:var(--yellow)}
+.log h3{margin:0;font:600 17px/1.45 var(--text)}
+.pt{font-weight:600}
+.pa,.org,.pv{color:var(--mute)}
+.pa b{color:var(--ink);font-weight:600}
+.org,.pv{font-style:italic}
+.pts{list-style:none;margin:6px 0 0;padding:0}
+.pts li{position:relative;padding-left:20px;margin:4px 0}
+.pts li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;background:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:10px 12px;list-style:none;margin:10px 2px 0;padding:0}
+.chips li{padding:1px 8px;font-size:15px;line-height:1.6;background:#fff;box-shadow:var(--edge2)}
+.skills{margin:0;display:grid;gap:20px}
+.skills dt{font:400 25px/1.1 var(--pixel);color:var(--navy)}
+.skills dd{margin:0}
+
+/* contact is a dialogue box */
+.dlg{background:var(--navy);color:#f4f4f4;padding:40px 34px 44px;box-shadow:var(--edge),inset 0 0 0 4px var(--navy),inset 0 0 0 8px #f4f4f4,4px 8px 0 0 var(--shade),8px 4px 0 0 var(--shade)}
+.win.dlg>h2{background:var(--navy);color:var(--yellow)}
+.dlg b{color:var(--yellow)}
+.dlg a{color:var(--yellow)}
+.dlg a:hover{background:var(--yellow);color:var(--navy);text-decoration-color:var(--navy)}
+.clinks{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:20px 0 0}
+.clinks dt{font:400 22px/28px var(--pixel);color:#94b0c2}
+.clinks dd{margin:0}
+.dlg::after{content:"";position:absolute;right:26px;bottom:22px;width:10px;height:6px;background:var(--yellow);clip-path:polygon(0 0,10px 0,10px 2px,8px 2px,8px 4px,6px 4px,6px 6px,4px 6px,4px 4px,2px 4px,2px 2px,0 2px);animation:bob 1s steps(1) infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+
+/* footer: the ground at the end of the level */
+footer{margin-top:80px}
+.grass{height:calc(var(--px)*3);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 3%22 width=%2216%22 height=%223%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2338b764%22 d=%22M2 0h1v1h-1zM7 0h1v1h-1zM10 0h1v1h-1zM0 1h1v1h-1zM2 1h4v1h-4zM7 1h5v1h-5zM13 1h3v1h-3zM0 2h16v1h-16z%22/%3E%3Cpath fill=%22%23a7f070%22 d=%22M1 1h1v1h-1zM6 1h1v1h-1zM12 1h1v1h-1z%22/%3E%3C/svg%3E") repeat-x left top/calc(var(--px)*16) 100%}
+.dirt{background:#8f563b url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 8%22 width=%2216%22 height=%228%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%238f563b%22 d=%22M0 0h16v1h-16zM0 1h3v1h-3zM4 1h8v1h-8zM13 1h3v1h-3zM0 2h7v1h-7zM8 2h8v1h-8zM0 3h1v1h-1zM2 3h12v1h-12zM15 3h1v1h-1zM0 4h9v1h-9zM10 4h6v1h-6zM0 5h5v1h-5zM6 5h10v1h-10zM0 6h12v1h-12zM13 6h3v1h-3zM0 7h16v1h-16z%22/%3E%3Cpath fill=%22%236b3d29%22 d=%22M3 1h1v1h-1zM12 1h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM9 4h1v1h-1zM5 5h1v1h-1zM12 6h1v1h-1z%22/%3E%3C/svg%3E") repeat left top/calc(var(--px)*16) calc(var(--px)*8)}
+.dirt p{max-width:960px;margin:0 auto;padding:18px 24px 30px;font:400 21px/1.2 var(--pixel);color:#f3efe4}
+
+@media (max-width:600px){
+  :root{--px:3px}
+  body{font-size:16.5px}
+  .wrap{padding:0 16px}
+  .top .wrap{flex-direction:column;align-items:flex-start}
+  .nav{margin:0 -6px}
+  .nav a{font-size:20px;padding:5px 4px 3px 14px}
+  .nav a::before{left:3px}
+  .scene{margin-top:24px}
+  h1{font-size:42px;margin-top:26px}
+  .win{margin-top:56px;padding:30px 18px 22px}
+  .win>h2{left:12px;top:-17px;font-size:28px}
+  .items{grid-template-columns:minmax(0,1fr)}
+  .log>li,.log.wide>li{grid-template-columns:minmax(0,1fr)}
+  .clinks{grid-template-columns:minmax(0,1fr);gap:0}
+  .clinks dd{margin-bottom:8px}
+  .dlg{padding:36px 22px 44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.car,.led,.dlg::after{animation:none}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="in">
-    <a class="brand" href="#about">Asif Siddique</a>
+  <div class="wrap">
+    <a class="brand" href="#about"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1a1c2c" d="M7 2h2v1h-2zM6 3h1v1h-1zM9 3h1v1h-1zM5 4h6v1h-6zM4 5h1v1h-1zM11 5h1v1h-1zM2 6h2v1h-2zM12 6h2v1h-2zM1 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM3 9h3v1h-3zM10 9h3v1h-3zM15 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM1 11h2v1h-2zM6 11h4v1h-4zM13 11h2v1h-2zM2 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM13 12h1v1h-1zM3 13h3v1h-3zM10 13h3v1h-3z"/><path fill="#73eff7" d="M7 3h1v1h-1z"/><path fill="#566c86" d="M8 3h1v1h-1z"/><path fill="#b13e53" d="M5 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM1 8h13v1h-13zM1 9h2v1h-2zM6 9h4v1h-4zM13 9h2v1h-2z"/><path fill="#a5dff2" d="M5 6h2v1h-2zM8 6h3v1h-3z"/><path fill="#ef7d57" d="M2 7h12v1h-12z"/><path fill="#ffcd75" d="M14 8h1v1h-1z"/><path fill="#5d275d" d="M1 10h1v1h-1zM7 10h2v1h-2zM14 10h1v1h-1z"/><path fill="#333c57" d="M3 10h3v1h-3zM10 10h3v1h-3zM3 11h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM3 12h3v1h-3zM10 12h3v1h-3z"/><path fill="#94b0c2" d="M4 11h1v1h-1zM11 11h1v1h-1z"/></svg>Asif Siddique</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#research">Research</a><span aria-hidden="true">|</span>
-      <a href="#updates">Updates</a><span aria-hidden="true">|</span>
-      <a href="#publications">Publications</a><span aria-hidden="true">|</span>
-      <a href="#experience">Experience</a><span aria-hidden="true">|</span>
-      <a href="#projects">Projects</a><span aria-hidden="true">|</span>
-      <a href="#education">Education</a><span aria-hidden="true">|</span>
+      <a href="#research">Research</a>
+      <a href="#updates">Updates</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
-<main class="page" id="about">
+<main class="wrap" id="about">
 
-<h1>Md Asif Mahmod Tusher Siddique</h1>
-<div class="intro">
-  <p>Ph.D. student in Computer Science, Iowa State University, Ames, Iowa</p>
-  <p>Advised by <a href="https://clmiao.github.io/">Dr. Chenglin Miao</a> in the Embodied Intelligence Lab</p>
-  <p class="bio">I work on the robustness, security and reliability of autonomous vehicles, so that the models driving them can be trusted in difficult conditions and under attack. Right now I focus on vision-language-action (VLA) models for driving, after earlier work with end-to-end driving models. My work runs from deep-learning models to deployment on edge hardware: camera and LiDAR fusion, quantization and pruning, and real testbeds including an NVIDIA Jetson AGX Orin, a ROS 2 rover and a vehicle-mounted sensing system.</p>
-  <p class="links"><a href="mailto:asif64@iastate.edu">asif64@iastate.edu</a><i>·</i><a href="cv.pdf">CV</a><i>·</i><a href="https://github.com/asifsiddique64">GitHub</a><i>·</i><a href="https://www.linkedin.com/in/asif-siddiquee/">LinkedIn</a></p>
+<div class="scene" aria-hidden="true">
+  <svg class="c1" viewBox="0 0 20 6" width="20" height="6" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#f4f4f4" d="M6 0h4v1h-4zM4 1h8v1h-8zM13 1h3v1h-3zM2 2h16v1h-16zM1 3h19v1h-19zM0 4h20v1h-20z"/><path fill="#94b0c2" d="M1 5h18v1h-18z"/></svg><svg class="c2" viewBox="0 0 12 4" width="12" height="4" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#f4f4f4" d="M3 0h4v1h-4zM1 1h9v1h-9zM0 2h12v1h-12z"/><path fill="#94b0c2" d="M1 3h10v1h-10z"/></svg><svg class="c3" viewBox="0 0 20 6" width="20" height="6" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#f4f4f4" d="M6 0h4v1h-4zM4 1h8v1h-8zM13 1h3v1h-3zM2 2h16v1h-16zM1 3h19v1h-19zM0 4h20v1h-20z"/><path fill="#94b0c2" d="M1 5h18v1h-18z"/></svg>
+  <div class="city"></div>
+  <div class="ground"></div>
+  <svg class="car" viewBox="0 0 34 17" width="34" height="17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1a1c2c" d="M15 0h4v1h-4zM14 1h1v1h-1zM19 1h1v1h-1zM14 2h1v1h-1zM19 2h1v1h-1zM11 3h12v1h-12zM10 4h1v1h-1zM23 4h1v1h-1zM9 5h1v1h-1zM24 5h1v1h-1zM8 6h1v1h-1zM25 6h1v1h-1zM3 7h5v1h-5zM26 7h5v1h-5zM2 8h1v1h-1zM31 8h1v1h-1zM1 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM7 10h4v1h-4zM24 10h4v1h-4zM32 10h1v1h-1zM1 11h1v1h-1zM6 11h1v1h-1zM11 11h1v1h-1zM23 11h1v1h-1zM28 11h1v1h-1zM32 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM23 12h1v1h-1zM28 12h1v1h-1zM32 12h1v1h-1zM2 13h4v1h-4zM12 13h11v1h-11zM29 13h3v1h-3zM6 14h1v1h-1zM11 14h1v1h-1zM23 14h1v1h-1zM28 14h1v1h-1zM6 15h1v1h-1zM11 15h1v1h-1zM23 15h1v1h-1zM28 15h1v1h-1zM7 16h4v1h-4zM24 16h4v1h-4z"/><path fill="#566c86" d="M15 1h4v1h-4zM15 2h1v1h-1zM17 2h2v1h-2z"/><path class="led" fill="#73eff7" d="M16 2h1v1h-1z"/><path fill="#b13e53" d="M11 4h12v1h-12zM10 5h2v1h-2zM17 5h1v1h-1zM22 5h2v1h-2zM9 6h2v1h-2zM17 6h1v1h-1zM23 6h2v1h-2zM8 7h2v1h-2zM17 7h1v1h-1zM24 7h2v1h-2zM3 9h11v1h-11zM15 9h6v1h-6zM22 9h9v1h-9zM3 10h4v1h-4zM11 10h13v1h-13zM28 10h3v1h-3zM2 11h4v1h-4zM12 11h11v1h-11zM29 11h3v1h-3z"/><path fill="#f4f4f4" d="M12 5h1v1h-1zM18 5h1v1h-1z"/><path fill="#a5dff2" d="M13 5h4v1h-4zM19 5h3v1h-3zM11 6h6v1h-6zM18 6h5v1h-5zM10 7h7v1h-7zM18 7h6v1h-6z"/><path fill="#ef7d57" d="M3 8h28v1h-28z"/><path fill="#5d275d" d="M2 9h1v1h-1zM14 9h1v1h-1zM21 9h1v1h-1zM2 10h1v1h-1zM2 12h4v1h-4zM12 12h11v1h-11zM29 12h3v1h-3z"/><path fill="#ffcd75" d="M31 9h1v1h-1zM31 10h1v1h-1z"/><path fill="#333c57" d="M7 11h4v1h-4zM24 11h4v1h-4zM7 12h1v1h-1zM10 12h1v1h-1zM24 12h1v1h-1zM27 12h1v1h-1zM6 13h2v1h-2zM10 13h2v1h-2zM23 13h2v1h-2zM27 13h2v1h-2zM7 14h1v1h-1zM10 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM7 15h4v1h-4zM24 15h4v1h-4z"/><path fill="#94b0c2" d="M8 12h2v1h-2zM25 12h2v1h-2zM8 13h2v1h-2zM25 13h2v1h-2zM8 14h2v1h-2zM25 14h2v1h-2z"/></svg>
 </div>
 
-<section id="research">
+<h1>Md Asif Mahmod Tusher Siddique</h1>
+<p class="role">Ph.D. student in Computer Science, Iowa State University, Ames, Iowa</p>
+<p class="role">Advised by <a href="https://clmiao.github.io/">Dr. Chenglin Miao</a> in the Embodied Intelligence Lab</p>
+<p class="bio">I work on the robustness, security and reliability of autonomous vehicles, so that the models driving them can be trusted in difficult conditions and under attack. Right now I focus on vision-language-action (VLA) models for driving, after earlier work with end-to-end driving models. My work runs from deep-learning models to deployment on edge hardware: camera and LiDAR fusion, quantization and pruning, and real testbeds including an NVIDIA Jetson AGX Orin, a ROS 2 rover and a vehicle-mounted sensing system.</p>
+<p class="btns"><a class="btn main" href="mailto:asif64@iastate.edu">asif64@iastate.edu</a><a class="btn" href="cv.pdf">CV</a><a class="btn" href="https://github.com/asifsiddique64">GitHub</a><a class="btn" href="https://www.linkedin.com/in/asif-siddiquee/">LinkedIn</a></p>
+
+<section class="win" id="research">
   <h2>Research Focus</h2>
-  <ul class="list bul">
-    <li>Vision Language Models</li>
-    <li>Failure Monitoring</li>
-    <li>Multi-Modal Sensor Fusion</li>
-    <li>Edge ML</li>
+  <ul class="items">
+    <li><span class="slot"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1a1c2c" d="M5 3h6v1h-6zM3 4h2v1h-2zM11 4h2v1h-2zM2 5h1v1h-1zM6 5h4v1h-4zM13 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM4 7h1v1h-1zM7 7h2v1h-2zM11 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM7 8h2v1h-2zM11 8h1v1h-1zM15 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM6 10h4v1h-4zM13 10h1v1h-1zM3 11h2v1h-2zM11 11h2v1h-2zM5 12h6v1h-6z"/><path fill="#f4f4f4" d="M5 4h6v1h-6zM3 5h3v1h-3zM10 5h3v1h-3zM2 6h3v1h-3zM8 6h1v1h-1zM11 6h3v1h-3zM1 7h3v1h-3zM12 7h3v1h-3zM1 8h3v1h-3zM12 8h3v1h-3zM2 9h3v1h-3zM11 9h3v1h-3zM3 10h3v1h-3zM10 10h3v1h-3zM5 11h6v1h-6z"/><path fill="#3b5dc9" d="M6 6h2v1h-2zM9 6h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM6 9h4v1h-4z"/></svg></span>Vision Language Models</li>
+    <li><span class="slot"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1a1c2c" d="M7 0h2v1h-2zM6 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM7 4h2v1h-2zM10 4h1v1h-1zM4 5h1v1h-1zM7 5h2v1h-2zM11 5h1v1h-1zM4 6h1v1h-1zM7 6h2v1h-2zM11 6h1v1h-1zM3 7h1v1h-1zM7 7h2v1h-2zM12 7h1v1h-1zM3 8h1v1h-1zM7 8h2v1h-2zM12 8h1v1h-1zM2 9h1v1h-1zM7 9h2v1h-2zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM7 11h2v1h-2zM14 11h1v1h-1zM1 12h1v1h-1zM7 12h2v1h-2zM14 12h1v1h-1zM0 13h1v1h-1zM15 13h1v1h-1zM0 14h16v1h-16z"/><path fill="#ffcd75" d="M7 1h2v1h-2zM7 2h2v1h-2zM6 3h4v1h-4zM6 4h1v1h-1zM9 4h1v1h-1zM5 5h2v1h-2zM9 5h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM4 7h3v1h-3zM9 7h3v1h-3zM4 8h3v1h-3zM9 8h3v1h-3zM3 9h4v1h-4zM9 9h4v1h-4zM3 10h10v1h-10zM2 11h5v1h-5zM9 11h5v1h-5zM2 12h5v1h-5zM9 12h5v1h-5zM1 13h14v1h-14z"/></svg></span>Failure Monitoring</li>
+    <li><span class="slot"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1a1c2c" d="M2 4h3v1h-3zM0 5h10v1h-10zM12 5h3v1h-3zM0 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM3 7h4v1h-4zM9 7h1v1h-1zM11 7h5v1h-5zM0 8h1v1h-1zM2 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h5v1h-5zM0 10h1v1h-1zM2 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM3 11h4v1h-4zM9 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM0 12h10v1h-10zM12 12h3v1h-3z"/><path fill="#566c86" d="M1 6h8v1h-8zM12 6h3v1h-3zM1 7h2v1h-2zM7 7h2v1h-2zM1 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM1 9h1v1h-1zM8 9h1v1h-1zM1 10h1v1h-1zM8 10h1v1h-1zM12 10h3v1h-3zM1 11h2v1h-2zM7 11h2v1h-2zM12 11h3v1h-3z"/><path fill="#3b5dc9" d="M3 8h4v1h-4zM3 9h1v1h-1zM5 9h2v1h-2zM3 10h4v1h-4z"/><path fill="#73eff7" d="M12 8h1v1h-1zM14 8h1v1h-1z"/><path fill="#f4f4f4" d="M4 9h1v1h-1z"/></svg></span>Multi-Modal Sensor Fusion</li>
+    <li><span class="slot"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1a1c2c" d="M4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM3 3h10v1h-10zM0 4h2v1h-2zM3 4h1v1h-1zM12 4h1v1h-1zM14 4h2v1h-2zM3 5h1v1h-1zM12 5h1v1h-1zM0 6h2v1h-2zM3 6h1v1h-1zM6 6h4v1h-4zM12 6h1v1h-1zM14 6h2v1h-2zM3 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM0 9h2v1h-2zM3 9h1v1h-1zM6 9h4v1h-4zM12 9h1v1h-1zM14 9h2v1h-2zM3 10h1v1h-1zM12 10h1v1h-1zM0 11h2v1h-2zM3 11h1v1h-1zM12 11h1v1h-1zM14 11h2v1h-2zM3 12h10v1h-10zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1z"/><path fill="#566c86" d="M4 4h8v1h-8zM4 5h8v1h-8zM4 6h2v1h-2zM10 6h2v1h-2zM4 7h2v1h-2zM10 7h2v1h-2zM4 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2zM4 10h8v1h-8zM4 11h8v1h-8z"/><path fill="#73eff7" d="M7 7h2v1h-2zM7 8h2v1h-2z"/></svg></span>Edge ML</li>
   </ul>
 </section>
 
-<section id="updates">
+<section class="win" id="updates">
   <h2>Recent Updates</h2>
-  <ul class="list">
-    <li class="head"><span class="when">Under review</span>Paper on physically-aware reliability monitoring for object detection in autonomous mobile systems submitted to SenSys ’27.</li>
-    <li class="head"><span class="when">2026</span>Paper on extended-reality interaction for human–machine teaming published in Transportation Research Procedia 96.</li>
-    <li class="head"><span class="when">2025</span>Book chapter on the energy and emissions of deep-learning optimizers published by CRC Press.</li>
-    <li class="head"><span class="when">Sep 2023</span>Started the Ph.D. in Computer Science at Iowa State University, after joining as a graduate research assistant in August.</li>
-    <li class="head"><span class="when">Aug 2023</span>Completed the Erasmus Mundus joint master’s, on a full EU scholarship, across Luleå University of Technology, Leeds Beckett University and the University of Lorraine.</li>
-    <li class="head"><span class="when">2023</span>Paper on tomato leaf disease recognition with tuned deep CNNs published in Annals of Emerging Technologies in Computing.</li>
-    <li class="head"><span class="when">Sep 2019</span>B.Sc. in Computer Science &amp; Engineering from the University of Asia Pacific, first in merit with a CGPA of 3.95/4.00.</li>
+  <ul class="log">
+    <li><span class="tag hot">Under review</span><p>Paper on physically-aware reliability monitoring for object detection in autonomous mobile systems submitted to SenSys ’27.</p></li>
+    <li><span class="tag">2026</span><p>Paper on extended-reality interaction for human–machine teaming published in Transportation Research Procedia 96.</p></li>
+    <li><span class="tag">2025</span><p>Book chapter on the energy and emissions of deep-learning optimizers published by CRC Press.</p></li>
+    <li><span class="tag">Sep 2023</span><p>Started the Ph.D. in Computer Science at Iowa State University, after joining as a graduate research assistant in August.</p></li>
+    <li><span class="tag">Aug 2023</span><p>Completed the Erasmus Mundus joint master’s, on a full EU scholarship, across Luleå University of Technology, Leeds Beckett University and the University of Lorraine.</p></li>
+    <li><span class="tag">2023</span><p>Paper on tomato leaf disease recognition with tuned deep CNNs published in Annals of Emerging Technologies in Computing.</p></li>
+    <li><span class="tag">Sep 2019</span><p>B.Sc. in Computer Science &amp; Engineering from the University of Asia Pacific, first in merit with a CGPA of 3.95/4.00.</p></li>
   </ul>
 </section>
 
-<section id="publications">
+<section class="win" id="publications">
   <h2>Publications</h2>
-  <ol class="list">
-    <li><p class="head"><span class="when">Under review</span>Physically-Aware Reliability Monitoring for Object Detection in Autonomous Mobile Systems</p><p class="sub pa">Z. Liu, <b>M. A. M. T. Siddique</b>, C. Miao</p><p class="sub pv">Submitted to SenSys ’27</p></li>
-    <li><p class="head"><span class="when">2026</span>Extended Reality Interaction Modalities for Cognitive Human–Machine Teaming in Smart Mobility and Logistics</p><p class="sub pa"><b>M. A. M. T. Siddique</b>, et al.</p><p class="sub pv">Transportation Research Procedia 96</p></li>
-    <li><p class="head"><span class="when">2025</span>Deep Learning Optimizers: A Sustainability Perspective on Energy and Emissions</p><p class="sub pa"><b>M. A. M. T. Siddique</b>, et al.</p><p class="sub pv">Book chapter in Applied Machine Learning on Sensing Technologies, CRC Press</p></li>
-    <li><p class="head"><span class="when">2023</span>An efficient technique for recognizing tomato leaf disease based on the most effective deep CNN hyperparameters</p><p class="sub pa">M. R. Islam, <b>M. A. M. T. Siddique</b>, et al.</p><p class="sub pv">Annals of Emerging Technologies in Computing (AETiC)</p></li>
+  <ol class="log">
+    <li><span class="tag hot">Under review</span><div><p class="pt">Physically-Aware Reliability Monitoring for Object Detection in Autonomous Mobile Systems</p><p class="pa">Z. Liu, <b>M. A. M. T. Siddique</b>, C. Miao</p><p class="pv">Submitted to SenSys ’27</p></div></li>
+    <li><span class="tag">2026</span><div><p class="pt">Extended Reality Interaction Modalities for Cognitive Human–Machine Teaming in Smart Mobility and Logistics</p><p class="pa"><b>M. A. M. T. Siddique</b>, et al.</p><p class="pv">Transportation Research Procedia 96</p></div></li>
+    <li><span class="tag">2025</span><div><p class="pt">Deep Learning Optimizers: A Sustainability Perspective on Energy and Emissions</p><p class="pa"><b>M. A. M. T. Siddique</b>, et al.</p><p class="pv">Book chapter in Applied Machine Learning on Sensing Technologies, CRC Press</p></div></li>
+    <li><span class="tag">2023</span><div><p class="pt">An efficient technique for recognizing tomato leaf disease based on the most effective deep CNN hyperparameters</p><p class="pa">M. R. Islam, <b>M. A. M. T. Siddique</b>, et al.</p><p class="pv">Annals of Emerging Technologies in Computing (AETiC)</p></div></li>
   </ol>
 </section>
 
-<section id="experience">
+<section class="win" id="experience">
   <h2>Experience</h2>
-  <ul class="list">
-    <li>
-      <p class="head"><span class="when">Aug 2023 – now</span><b>Graduate Research Assistant, Autonomous Perception &amp; Edge ML</b></p>
-      <p class="sub org">Iowa State University, Ames, IA</p>
+  <ul class="log wide">
+    <li><span class="tag">Aug 2023 – now</span><div>
+      <h3>Graduate Research Assistant, Autonomous Perception &amp; Edge ML</h3>
+      <p class="org">Iowa State University, Ames, IA</p>
       <ul class="pts">
         <li>Research VLA models and vision transformers to improve the reliability and reasoning of autonomous vehicles in complex, degraded environments.</li>
         <li>Built a reliability atlas of historical detection behavior under diverse sensing conditions, combining spatial-geometric attributes with environmental-context embeddings.</li>
@@ -137,79 +218,82 @@ footer p{border-top:1px solid var(--line);padding-top:16px}
         <li>Deployed optimized perception pipelines on an NVIDIA Jetson AGX Orin, a ROS 2 rover with 2D LiDAR and RGB cameras, and a vehicle-mounted sensing system.</li>
         <li>Work with quantization, pruning and 3D vision.</li>
       </ul>
-    </li>
-    <li>
-      <p class="head"><span class="when">Aug 2023 – Dec 2024</span><b>Graduate Teaching Assistant, Advanced Programming Languages</b></p>
-      <p class="sub org">Iowa State University, Ames, IA</p>
+    </div></li>
+    <li><span class="tag">Aug 2023 – Dec 2024</span><div>
+      <h3>Graduate Teaching Assistant, Advanced Programming Languages</h3>
+      <p class="org">Iowa State University, Ames, IA</p>
       <ul class="pts">
         <li>Taught programming paradigms, memory management and debugging in advanced C++ and Python.</li>
         <li>Helped bring down the dropout rate of the department’s historically hardest course.</li>
       </ul>
-    </li>
-    <li>
-      <p class="head"><span class="when">Jan – Jun 2021</span><b>Research Assistant, Deep Learning</b></p>
-      <p class="sub org">Institute for Energy, Environment, Research &amp; Development (IEERD), Dhaka</p>
+    </div></li>
+    <li><span class="tag">Jan – Jun 2021</span><div>
+      <h3>Research Assistant, Deep Learning</h3>
+      <p class="org">Institute for Energy, Environment, Research &amp; Development (IEERD), Dhaka</p>
       <ul class="pts">
         <li>Designed and trained optimized deep-learning vision models for agricultural disease prediction.</li>
       </ul>
-    </li>
+    </div></li>
   </ul>
 </section>
 
-<section id="projects">
+<section class="win" id="projects">
   <h2>Robotics Projects</h2>
-  <ul class="list">
+  <ul class="log nodate">
     <li>
-      <p class="head"><b>Unitree H1_2 humanoid: from simulation to hardware</b></p>
+      <h3>Unitree H1_2 humanoid: from simulation to hardware</h3>
       <ul class="pts">
         <li>Built a MuJoCo simulation pipeline for the Unitree H1_2 with physics-based constraints.</li>
         <li>Trained bipedal locomotion with PPO and SAC, validated it with multi-camera motion capture, and deployed the policies on the physical robot to handle real sensor noise.</li>
       </ul>
-      <p class="sub tools">MuJoCo, PPO, SAC, motion capture</p>
+      <ul class="chips" aria-label="Tools"><li>MuJoCo</li><li>PPO</li><li>SAC</li><li>motion capture</li></ul>
     </li>
     <li>
-      <p class="head"><b>Humanoid–drone co-manipulation</b></p>
+      <h3>Humanoid–drone co-manipulation</h3>
       <ul class="pts">
         <li>Designed inverse-kinematics and PID control loops that keep a humanoid’s posture stable during cooperative force-sharing with a drone.</li>
         <li>Integrated kinodynamic RRT* and A* planning for collision-free trajectories in a 6-D state space.</li>
       </ul>
-      <p class="sub tools">Gazebo, Hector V1 and V2, PX4, inverse kinematics, RRT*, A*</p>
+      <ul class="chips" aria-label="Tools"><li>Gazebo</li><li>Hector V1 and V2</li><li>PX4</li><li>inverse kinematics</li><li>RRT*</li><li>A*</li></ul>
     </li>
   </ul>
 </section>
 
-<section id="education">
+<section class="win" id="education">
   <h2>Education</h2>
-  <ul class="list">
-    <li><p class="head"><span class="when">Sep 2023 – now</span><b>Ph.D. in Computer Science</b></p><p class="sub org">Iowa State University, Ames, IA</p></li>
-    <li><p class="head"><span class="when">Sep 2021 – Aug 2023</span><b>Erasmus Mundus Joint Master’s degree scholarship in Green Networking &amp; Cloud Computing</b></p><p class="sub org">Luleå University of Technology, Leeds Beckett University and University of Lorraine</p><p class="sub">Prestigious full Erasmus Mundus scholarship from the European Union.</p><p class="sub">Dissertation: Harnessing Voltage-Dependent Synaptic Plasticity for Unsupervised Learning in Intel’s Neuromorphic Systems.</p></li>
-    <li><p class="head"><span class="when">Sep 2015 – Sep 2019</span><b>B.Sc. in Computer Science &amp; Engineering</b></p><p class="sub org">University of Asia Pacific, Dhaka</p><p class="sub">CGPA 3.95/4.00, first in merit.</p></li>
+  <ul class="log wide">
+    <li><span class="tag">Sep 2023 – now</span><div><h3>Ph.D. in Computer Science</h3><p class="org">Iowa State University, Ames, IA</p></div></li>
+    <li><span class="tag">Sep 2021 – Aug 2023</span><div><h3>Erasmus Mundus Joint Master’s degree scholarship in Green Networking &amp; Cloud Computing</h3><p class="org">Luleå University of Technology, Leeds Beckett University and University of Lorraine</p><p>Prestigious full Erasmus Mundus scholarship from the European Union.</p><p>Dissertation: Harnessing Voltage-Dependent Synaptic Plasticity for Unsupervised Learning in Intel’s Neuromorphic Systems.</p></div></li>
+    <li><span class="tag">Sep 2015 – Sep 2019</span><div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p class="org">University of Asia Pacific, Dhaka</p><p>CGPA 3.95/4.00, first in merit.</p></div></li>
   </ul>
 </section>
 
-<section id="skills">
+<section class="win" id="skills">
   <h2>Skills</h2>
-  <ul class="list bul">
-    <li><b>Languages:</b> Python, C++, C, SQL</li>
-    <li><b>Machine learning and vision:</b> PyTorch, vision transformers, VLMs and VLAs, 3D object detection, camera–LiDAR fusion, inverse kinematics, reinforcement learning (PPO, SAC)</li>
-    <li><b>Edge ML:</b> Quantization, model pruning, hardware–software co-design, deployment on NVIDIA Jetson AGX Orin</li>
-    <li><b>Robotics and tools:</b> ROS 2, CARLA, MuJoCo, Gazebo, Git, OpenCV, Pandas, Matplotlib</li>
-  </ul>
+  <dl class="skills">
+    <div><dt>Languages</dt><dd><ul class="chips"><li>Python</li><li>C++</li><li>C</li><li>SQL</li></ul></dd></div>
+    <div><dt>Machine learning and vision</dt><dd><ul class="chips"><li>PyTorch</li><li>vision transformers</li><li>VLMs and VLAs</li><li>3D object detection</li><li>camera–LiDAR fusion</li><li>inverse kinematics</li><li>reinforcement learning (PPO, SAC)</li></ul></dd></div>
+    <div><dt>Edge ML</dt><dd><ul class="chips"><li>Quantization</li><li>model pruning</li><li>hardware–software co-design</li><li>deployment on NVIDIA Jetson AGX Orin</li></ul></dd></div>
+    <div><dt>Robotics and tools</dt><dd><ul class="chips"><li>ROS 2</li><li>CARLA</li><li>MuJoCo</li><li>Gazebo</li><li>Git</li><li>OpenCV</li><li>Pandas</li><li>Matplotlib</li></ul></dd></div>
+  </dl>
 </section>
 
-<section id="contact">
+<section class="win dlg" id="contact">
   <h2>Contact</h2>
   <p><b>Looking for a summer 2027 research internship.</b> I’d like to work on driving VLAs, robust perception, embodied AI or edge ML with a lab or research team. Email is the fastest way to reach me.</p>
-  <ul class="list bul" style="margin-top:16px">
-    <li>Email: <a href="mailto:asif64@iastate.edu">asif64@iastate.edu</a></li>
-    <li>GitHub: <a href="https://github.com/asifsiddique64">github.com/asifsiddique64</a></li>
-    <li>LinkedIn: <a href="https://www.linkedin.com/in/asif-siddiquee/">linkedin.com/in/asif-siddiquee</a></li>
-    <li>CV: <a href="cv.pdf">Download (PDF)</a></li>
-    <li>Location: Ames, Iowa</li>
-  </ul>
+  <dl class="clinks">
+    <dt>Email</dt><dd><a href="mailto:asif64@iastate.edu">asif64@iastate.edu</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/asifsiddique64">github.com/asifsiddique64</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/asif-siddiquee/">linkedin.com/in/asif-siddiquee</a></dd>
+    <dt>CV</dt><dd><a href="cv.pdf">Download (PDF)</a></dd>
+    <dt>Location</dt><dd>Ames, Iowa</dd>
+  </dl>
 </section>
 
 </main>
-<footer><p>© 2026 Md Asif Mahmod Tusher Siddique</p></footer>
+<footer>
+  <div class="grass"></div>
+  <div class="dirt"><p>© 2026 Md Asif Mahmod Tusher Siddique</p></div>
+</footer>
 </body>
 </html>
